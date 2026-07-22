@@ -1,0 +1,22 @@
+# virtual environment
+venv/
+env/
+.venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# secrets - never commit these
+.env
+*.pem
+*api_key*
+*apikey*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# your real bank data - don't accidentally commit this!
+*.csv
+!transactions_sample.csv
