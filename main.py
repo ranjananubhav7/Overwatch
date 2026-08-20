@@ -1,20 +1,3 @@
-"""
-main.py
-
-Run with: python main.py
-
-The pipeline:
-    Scanner (plain Python)
-        -> Investigator (agent)
-            -> Drafter (agent, only for flagged charges)
-                -> Reviewer (agent, sanity-checks the draft)
-
-Nothing gets auto-sent anywhere. This just prints a report you can read
-and copy-paste from if you want to actually send an email. That's on
-purpose - an agent that can silently email merchants on your behalf is
-a way bigger trust step than one that drafts something for you to check.
-"""
-
 import scanner
 import agents
 

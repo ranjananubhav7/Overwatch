@@ -1,13 +1,3 @@
-"""
-scanner.py
-
-Dumb and deterministic on purpose. No need to burn LLM calls just to
-group rows in a CSV - that's a job for plain old Python.
-
-This is "Agent 1" in the loosest sense: it's the thing that turns raw,
-messy transaction data into a clean structure the smarter agents can
-actually reason about.
-"""
 
 import csv
 from collections import defaultdict
@@ -27,10 +17,6 @@ def load_transactions(csv_path):
 
 
 def find_recurring_charges(rows, min_occurrences=2):
-    """
-    Group by merchant, keep only merchants that show up more than once.
-    A one-off coffee purchase isn't a "subscription" - we don't care about it.
-    """
     by_merchant = defaultdict(list)
     for row in rows:
         by_merchant[row["merchant"]].append(row)
@@ -45,11 +31,6 @@ def find_recurring_charges(rows, min_occurrences=2):
 
 
 def summarize(recurring_charges):
-    """
-    Turn the raw rows into a compact summary per merchant that we can hand
-    to the Investigator agent. No point sending it 20 raw rows when 4 numbers
-    tell the same story.
-    """
     summaries = []
     for merchant, charges in recurring_charges.items():
         amounts = [c["amount"] for c in charges]
